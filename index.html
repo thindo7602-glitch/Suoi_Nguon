@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newspeak — Vũ Khí Ngôn Ngữ Của Chế Độ Toàn Trị</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Cinzel:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKEN SYSTEM ─────────────────────────────── */
+:root {
+  --void:        #080810;
+  --deep:        #0f0f1a;
+  --surface:     #14141f;
+  --panel:       #1a1a2e;
+  --border:      #2a2a3e;
+  --muted:       #3a3a52;
+  --faded:       #6b6b8a;
+  --body:        #c8c4d4;
+  --heading:     #e8e4f0;
+  --bright:      #f0ecff;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96a;
+  --gold-dim:    #7a5f20;
+  --crimson:     #9b2335;
+  --crimson-dim: #4a0f18;
+  --teal:        #2a7a7a;
+  --teal-light:  #4aada8;
+  --accent:      #7c6fcd;
+  --accent-dim:  #2a2050;
+
+  --font-display: 'Cinzel', 'Trajan Pro', serif;
+  --font-body:    'Cormorant Garamond', 'Garamond', Georgia, serif;
+  --font-serif:   'Libre Baskerville', Georgia, serif;
+
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  32px;
+  --space-xl:  56px;
+  --space-2xl: 88px;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+}
+
+/* ─── RESET & BASE ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.9;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE ───────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── JOURNAL COVER / MASTHEAD ────────────────────────── */
+.masthead {
+  position: relative;
+  background: var(--deep);
+  border-bottom: 1px solid var(--gold-dim);
+  overflow: hidden;
+  padding: 0;
+  animation: coverReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.masthead-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,111,205,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 50%, rgba(155,35,53,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 80%, rgba(42,122,122,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0a14 0%, #080810 100%);
+}
+
+/* Decorative grid lines */
+.masthead-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.masthead-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+}
+
+/* Journal meta bar */
+.journal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-xl);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.journal-name {
+  font-weight: 600;
+}
+
+/* Ornamental divider */
+.orn-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  color: var(--gold-dim);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+.orn-divider::before,
+.orn-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+/* Discipline tag */
+.discipline {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  border: 1px solid var(--teal);
+  padding: 5px 14px;
+  margin-bottom: var(--space-lg);
+  animation: fadeUp 1s ease 0.3s both;
+}
+
+/* Main Title */
+.main-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--bright);
+  margin-bottom: var(--space-md);
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.main-title .highlight {
+  color: var(--gold);
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.subtitle-title {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: var(--faded);
+  line-height: 1.5;
+  max-width: 680px;
+  margin-bottom: var(--space-xl);
+  animation: fadeUp 1s ease 0.5s both;
+}
+
+/* Author block */
+.author-block {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(201,168,76,0.06);
+  border-left: 3px solid var(--gold);
+  max-width: 480px;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--crimson));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bright);
+}
+
+.author-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--heading);
+  margin-bottom: 2px;
+}
+
+.author-cred {
+  font-size: 12px;
+  color: var(--faded);
+  font-style: italic;
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+  animation: fadeUp 1s ease 0.7s both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faded);
+}
+
+/* ─── TABLE OF CONTENTS ───────────────────────────────── */
+.toc-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin: 0 auto var(--space-2xl);
+  max-width: 960px;
+  padding: var(--space-xl);
+  animation: fadeUp 0.8s ease 0.9s both;
+}
+
+.toc-title {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm) var(--space-xl);
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-size: 14px;
+  color: var(--body);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.toc-item:hover { color: var(--gold-light); }
+
+.toc-num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--gold-dim);
+  min-width: 20px;
+  font-weight: 700;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--muted);
+  margin: 0 4px;
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+
+/* ─── MAIN CONTENT LAYOUT ─────────────────────────────── */
+.content-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl) var(--space-2xl);
+}
+
+/* ─── ABSTRACT BOX ────────────────────────────────────── */
+.abstract {
+  border: 1px solid var(--gold-dim);
+  background: rgba(201,168,76,0.04);
+  padding: var(--space-xl) var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  position: relative;
+  animation: fadeUp 0.8s ease 1s both;
+}
+
+.abstract::before {
+  content: 'TÓM TẮT';
+  position: absolute;
+  top: -10px;
+  left: var(--space-lg);
+  background: var(--void);
+  padding: 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+}
+
+.abstract p {
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--body);
+  text-align: justify;
+}
+
+.keywords {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--faded);
+}
+
+.keywords strong {
+  color: var(--gold);
+  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.kw-tag {
+  display: inline-block;
+  border: 1px solid var(--muted);
+  padding: 2px 10px;
+  margin: 2px 3px;
+  font-size: 12px;
+  color: var(--faded);
+  border-radius: var(--radius-sm);
+}
+
+/* ─── SECTION HEADINGS ────────────────────────────────── */
+.section {
+  margin-bottom: var(--space-2xl);
+  animation: fadeUp 0.7s ease both;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--gold-dim);
+  line-height: 1;
+  opacity: 0.7;
+  padding-top: 4px;
+}
+
+.section-titles { flex: 1; }
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 8px;
+}
+
+h2.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.8vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bright);
+  letter-spacing: 0.04em;
+}
+
+h2.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 1.05em;
+}
+
+/* ─── BODY TYPOGRAPHY ─────────────────────────────────── */
+.body-text p {
+  margin-bottom: 1.5em;
+  text-align: justify;
+  hyphens: auto;
+  font-size: 18.5px;
+  color: var(--body);
+}
+
+.body-text p + p { text-indent: 1.5em; }
+
+.body-text p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 78px;
+  font-weight: 900;
+  float: left;
+  line-height: 0.8;
+  margin: 8px 12px 0 0;
+  color: var(--gold);
+}
+
+/* ─── PULL QUOTES ─────────────────────────────────────── */
+.pullquote {
+  position: relative;
+  margin: var(--space-xl) 0;
+  padding: var(--space-xl) var(--space-xl) var(--space-xl) 80px;
+  border-left: 4px solid var(--gold);
+  background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
+}
+
+.pullquote::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--gold);
+  position: absolute;
+  left: 12px;
+  top: 0px;
+  line-height: 1;
+  opacity: 0.4;
+}
+
+.pullquote p {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 24px) !important;
+  line-height: 1.5 !important;
+  color: var(--heading) !important;
+  margin-bottom: 12px !important;
+  text-indent: 0 !important;
+}
+
+.pullquote cite {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  font-style: normal;
+}
+
+/* ─── CALLOUT BOXES ───────────────────────────────────── */
+.callout {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-md);
+  position: relative;
+  font-size: 16px;
+}
+
+.callout-gold {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid var(--gold-dim);
+}
+
+.callout-crimson {
+  background: rgba(155,35,53,0.08);
+  border: 1px solid var(--crimson);
+  border-left: 4px solid var(--crimson);
+}
+
+.callout-teal {
+  background: rgba(42,122,122,0.08);
+  border: 1px solid var(--teal);
+  border-left: 4px solid var(--teal-light);
+}
+
+.callout-accent {
+  background: rgba(124,111,205,0.08);
+  border: 1px solid var(--accent-dim);
+  border-left: 4px solid var(--accent);
+}
+
+.callout-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+.callout-gold .callout-label   { color: var(--gold); }
+.callout-crimson .callout-label { color: #e05070; }
+.callout-teal .callout-label    { color: var(--teal-light); }
+.callout-accent .callout-label  { color: #a99ae0; }
+
+.callout p, .callout li {
+  color: var(--body);
+  line-height: 1.75;
+  font-size: 16.5px;
+}
+
+.callout ul { padding-left: var(--space-lg); }
+.callout li { margin-bottom: 6px; }
+.callout li::marker { color: var(--gold); }
+
+/* ─── COMPARISON TABLE ────────────────────────────────── */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-xl) 0;
+  font-size: 15px;
+}
+
+.compare-table th {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--gold-dim);
+}
+
+.compare-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--body);
+  vertical-align: top;
+}
+
+.compare-table tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+.compare-table td:first-child {
+  color: var(--heading);
+  font-weight: 500;
+  font-style: italic;
+  width: 30%;
+}
+
+/* ─── FULL-BLEED QUOTE ────────────────────────────────── */
+.bleed-quote {
+  background: var(--deep);
+  border-top: 2px solid var(--gold-dim);
+  border-bottom: 2px solid var(--gold-dim);
+  margin: var(--space-2xl) calc(-1 * var(--space-xl));
+  padding: var(--space-xl) var(--space-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.bleed-quote::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 100% at 50% 50%, rgba(201,168,76,0.05), transparent);
+}
+
+.bleed-quote blockquote {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2.6vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  line-height: 1.4;
+  max-width: 720px;
+  margin: 0 auto var(--space-md);
+}
+
+.bleed-quote cite {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--faded);
+}
+
+/* ─── LINGUISTIC SCHEMA DIAGRAM ───────────────────────── */
+.schema-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin: var(--space-xl) 0;
+}
+
+.schema-title {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.schema-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.schema-node {
+  flex: 1;
+  min-width: 140px;
+  padding: var(--space-md);
+  text-align: center;
+  position: relative;
+}
+
+.schema-node + .schema-node::before {
+  content: '→';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.node-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.node-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.node-desc {
+  font-size: 13px;
+  color: var(--faded);
+  line-height: 1.5;
+}
+
+/* ─── ENDNOTES / REFERENCES ───────────────────────────── */
+.endnotes {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 2px solid var(--border);
+}
+
+.endnotes-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--space-lg);
+}
+
+.ref-list {
+  list-style: none;
+  counter-reset: refs;
+}
+
+.ref-list li {
+  counter-increment: refs;
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--faded);
+  line-height: 1.6;
+}
+
+.ref-list li::before {
+  content: counter(refs) '.';
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold-dim);
+  min-width: 20px;
+  padding-top: 2px;
+}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.journal-footer {
+  background: var(--deep);
+  border-top: 1px solid var(--gold-dim);
+  padding: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ─── INLINE HIGHLIGHT ────────────────────────────────── */
+strong { color: var(--gold-light); font-weight: 600; }
+em { color: var(--teal-light); font-style: italic; }
+.crimson { color: #e05070; }
+.accent-text { color: #a99ae0; }
+
+/* ─── PROGRESS INDICATOR ──────────────────────────────── */
+.reading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal-light));
+  width: 0%;
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* ─── ANIMATIONS ──────────────────────────────────────── */
+@keyframes coverReveal {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section { animation-delay: calc(var(--i, 0) * 0.1s); }
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .content-wrap { padding: 0 var(--space-lg) var(--space-2xl); }
+  .masthead-inner { padding: var(--space-xl) var(--space-lg); }
+  .toc-grid { grid-template-columns: 1fr; }
+  .schema-flow { flex-direction: column; }
+  .schema-node + .schema-node::before { content: '↓'; left: 50%; top: -14px; transform: translateX(-50%); }
+  .stats-row { gap: var(--space-lg); flex-wrap: wrap; }
+  .bleed-quote { margin: var(--space-xl) calc(-1 * var(--space-lg)); padding: var(--space-xl) var(--space-lg); }
+  .section-header { grid-template-columns: 1fr; }
+  .section-num { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- ═══ JOURNAL MASTHEAD ══════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-bg"></div>
+  <div class="masthead-inner">
+    <div class="journal-bar">
+      <span class="journal-name">Tạp Chí Ngôn Ngữ &amp; Chính Trị Học</span>
+      <span>Vol. XIV · No. 3 · 2026</span>
+      <span>ISSN 2047-8821</span>
+    </div>
+
+    <div class="discipline">Ngôn Ngữ Học Phê Phán · Chính Trị Học So Sánh</div>
+
+    <h1 class="main-title">
+      NEWSPEAK
+      <span class="highlight">Giải Phẫu Vũ Khí Ngôn Ngữ<br>Của Chế Độ Toàn Trị</span>
+    </h1>
+
+    <p class="subtitle-title">Từ lý thuyết Orwell đến thực tiễn kiểm soát tư tưởng: Phân tích ngôn ngữ học chuyên sâu về cơ chế bóp nghẹt tự do bằng ngôn từ trong các chế độ độc tài thế kỷ XX–XXI</p>
+
+    <div class="author-block">
+      <div class="author-avatar">L</div>
+      <div>
+        <div class="author-name">GS. Lê Minh Trí, Ph.D.</div>
+        <div class="author-cred">30 năm nghiên cứu ngôn ngữ học chính trị · Chuyên gia ngôn ngữ học phê phán</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-num">~7.500</span>
+        <span class="stat-label">Từ</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Trang A4</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">IX</span>
+        <span class="stat-label">Chương</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">Dẫn chứng</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ TABLE OF CONTENTS ═════════════════════════════════ -->
+<div style="max-width:960px;margin:var(--space-2xl) auto 0;padding:0 var(--space-xl);">
+  <div class="toc-section">
+    <div class="toc-title">Mục Lục</div>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">I</span>Dẫn Nhập: Ngôn Ngữ Là Quyền Lực<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">VI</span>Doublespeak: Ngôn Ngữ Chính Thức Của Dối Trá<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">II</span>Cơ Sở Lý Thuyết: Ngôn Ngữ Tạo Ra Thực Tại<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">VII</span>Newspeak Trong Thực Tiễn: Các Chế Độ Thế Kỷ XX<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">III</span>Kiến Trúc Newspeak: Ba Tầng Vũ Khí<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">VIII</span>Kỹ Thuật Học: Sáu Cơ Chế Kiểm Soát<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">IV</span>Thu Hẹp Từ Vựng: Giết Chết Tư Duy Từ Gốc<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">IX</span>Kháng Cự Ngôn Ngữ: Liệu Pháp Và Di Sản<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">V</span>Đảo Ngược Ngữ Nghĩa: Tên Gọi Như Tấm Màn<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-num">·</span>Tài Liệu Tham Khảo<span class="toc-dots"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ══════════════════════════════════════ -->
+<main class="content-wrap">
+
+  <!-- ABSTRACT -->
+  <div class="abstract">
+    <p>Bài viết này tiếp cận Newspeak — hệ thống ngôn ngữ do George Orwell kiến tạo trong tiểu thuyết <em>1984</em> (1949) — không như một sáng tạo hư cấu đơn thuần, mà như một mô hình lý thuyết có giá trị phân tích thực tiễn cao đối với ngôn ngữ học chính trị và nghiên cứu chế độ toàn trị. Từ nền tảng lý thuyết Sapir-Whorf về quan hệ ngôn ngữ-tư duy, qua các công trình của Foucault về quyền lực-tri thức, đến nghiên cứu thực nghiệm về tuyên truyền ngôn ngữ ở Liên Xô, Đức Quốc xã, và Trung Quốc Mao, bài nghị luận chứng minh rằng kiểm soát ngôn ngữ là kỹ thuật cai trị cốt lõi, tinh vi nhất, và bền vững nhất của mọi chế độ toàn trị — một vũ khí không để lại vết thương nhìn thấy được nhưng tiêu diệt tư duy tự do từ bên trong.</p>
+    <div class="keywords">
+      <strong>Từ khóa</strong>
+      <span class="kw-tag">Newspeak</span>
+      <span class="kw-tag">ngôn ngữ học phê phán</span>
+      <span class="kw-tag">chế độ toàn trị</span>
+      <span class="kw-tag">kiểm soát tư tưởng</span>
+      <span class="kw-tag">Orwell</span>
+      <span class="kw-tag">giả thuyết Sapir-Whorf</span>
+      <span class="kw-tag">tuyên truyền</span>
+      <span class="kw-tag">quyền lực ngôn ngữ</span>
+    </div>
+  </div>
+
+  <!-- ─── SECTION I ──────────────────────────────────────── -->
+  <section class="section" style="--i:1">
+    <div class="section-header">
+      <div class="section-num">I</div>
+      <div class="section-titles">
+        <div class="section-label">Dẫn Nhập</div>
+        <h2 class="section-title">Ngôn Ngữ Là Quyền Lực —<br><em>Khi Lời Nói Trở Thành Xiềng Xích</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Trong suốt ba mươi năm nghiên cứu ngôn ngữ học, điều khiến tôi không ngừng trở lại với <em>1984</em> của George Orwell không phải là câu chuyện về Winston Smith — dù bi kịch của anh không kém phần ám ảnh — mà là phần Phụ lục cuối cuốn sách: một bài luận khô khan, học thuật, về "Những nguyên lý của Newspeak". Ít người đọc đến đó. Và đó chính là điều Đảng muốn — không phải Đảng hư cấu, mà là bất kỳ chế độ nào muốn tồn tại vĩnh viễn: hãy giấu cơ chế ở những nơi không ai buồn nhìn vào.</p>
+      <p>Newspeak là gì? Trong <em>1984</em>, đó là ngôn ngữ chính thức của Oceania, được thiết kế để dần thay thế "Oldspeak" — tức tiếng Anh hiện đại — với mục tiêu tuyên bố là "làm cho mọi hình thức tư duy khác [ngoài Ingsoc — xã hội chủ nghĩa Anh quốc] trở nên bất khả thi". Nhưng xa hơn hư cấu, Newspeak là một nguyên lý: <strong>ngôn ngữ không chỉ phản ánh quyền lực — ngôn ngữ tạo ra và duy trì quyền lực</strong>. Ai kiểm soát được cách người ta nói, cuối cùng kiểm soát được cách người ta nghĩ. Và ai kiểm soát được cách người ta nghĩ, không cần đến cảnh sát nữa.</p>
+      <p>Luận điểm này không phải của riêng Orwell. Nó đã được Aristotle gợi mở khi ông viết rằng con người là "động vật ngôn ngữ" (zōon logikon) — không phải chỉ có lý trí, mà có lý trí <em>thông qua</em> ngôn ngữ. Nó được Ludwig Wittgenstein triển khai trong câu nói nổi tiếng: <em>"Giới hạn của ngôn ngữ tôi là giới hạn của thế giới tôi."</em> Và nó được các nhà ngôn ngữ học thế kỷ XX — từ Edward Sapir đến Benjamin Lee Whorf, từ Noam Chomsky đến Norman Fairclough — kiểm chứng qua hàng thập kỷ nghiên cứu. Nhưng Orwell đã nhìn thấy hệ quả chính trị của nó trước hầu hết họ, và ông đã viết về nó không bằng ngôn ngữ khô cứng của học thuật mà bằng nỗi kinh hoàng của một kẻ chứng kiến.</p>
+    </div>
+
+    <div class="pullquote">
+      <p>Giới hạn của ngôn ngữ tôi là giới hạn của thế giới tôi. Kẻ nào kiểm soát từ ngữ, kẻ đó kiểm soát tư tưởng — và kẻ kiểm soát tư tưởng, kiểm soát mọi thứ.</p>
+      <cite>— Ludwig Wittgenstein / George Orwell tổng hợp</cite>
+    </div>
+  </section>
+
+  <!-- ─── SECTION II ─────────────────────────────────────── -->
+  <section class="section" style="--i:2">
+    <div class="section-header">
+      <div class="section-num">II</div>
+      <div class="section-titles">
+        <div class="section-label">Cơ Sở Lý Thuyết</div>
+        <h2 class="section-title">Ngôn Ngữ Tạo Ra Thực Tại —<br><em>Giả Thuyết Sapir-Whorf Và Hệ Quả Chính Trị</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Để hiểu tại sao Newspeak lại là vũ khí chứ không chỉ là sự kỳ quặc ngôn ngữ, chúng ta phải bắt đầu từ nền tảng: <strong>mối quan hệ giữa ngôn ngữ và tư duy</strong>. Giả thuyết Sapir-Whorf — hay còn gọi là Thuyết Tương Đối Ngôn Ngữ (Linguistic Relativity) — cho rằng cấu trúc và từ vựng của ngôn ngữ mà bạn sử dụng ảnh hưởng đến cách bạn nhận thức và tư duy về thực tại.</p>
+      <p>Trong dạng yếu nhất của nó, thuyết này đã được kiểm chứng rộng rãi: người Inuit có nhiều từ chỉ các loại tuyết khác nhau và do đó phân biệt chúng tinh tế hơn người không có những từ đó; người nói ngôn ngữ không có thì tương lai (như tiếng Trung cổ điển) có xu hướng tiết kiệm hơn vì họ không "tách biệt" tương lai khỏi hiện tại về mặt tâm lý. Trong dạng mạnh, thuyết này tuyên bố rằng bạn không thể có những khái niệm mà ngôn ngữ bạn không cung cấp từ để diễn đạt.</p>
+      <p>Đây chính là nền tảng mà Đảng trong <em>1984</em> xây dựng Newspeak. Syme — kẻ cuồng tín trí thức biên soạn từ điển Newspeak — giải thích hào hứng với Winston: <em>"Đến năm 2050 — sớm hơn thế, có lẽ — sẽ không còn ai hiểu được cuộc trò chuyện chúng ta đang có. Toàn bộ khái niệm dị giáo, tà đạo, tư tưởng phạm tội sẽ không thể tồn tại... Sẽ không có từ nào để diễn đạt nó."</em> Syme không mô tả kiểm duyệt; anh ta mô tả điều kinh khủng hơn: <strong>xóa bỏ khả năng tư duy</strong> bằng cách xóa bỏ từ ngữ.</p>
+
+      <div class="callout callout-teal">
+        <div class="callout-label">Luận Điểm Cốt Lõi — Sapir-Whorf Trong Chính Trị</div>
+        <p>Nếu bạn không có từ "tự do chính trị", bạn vẫn có thể <em>cảm thấy</em> bị áp bức — nhưng bạn không thể <em>hình thành khái niệm</em> về sự áp bức đó, không thể <em>thảo luận</em> về nó, không thể <em>tổ chức</em> xung quanh nó. Và không thể tổ chức, bạn không thể đề kháng. Đây là lý do Newspeak hiệu quả hơn Gulag: nhà tù đặt người ta sau song sắt; Newspeak đặt song sắt vào bên trong đầu họ.</p>
+      </div>
+
+      <p>Michel Foucault, trong bộ đôi tác phẩm <em>Discipline and Punish</em> (1975) và <em>The Archaeology of Knowledge</em> (1969), tiến xa hơn: <em>discourse</em> — diễn ngôn, tức hệ thống ngôn ngữ và các quy tắc xác định điều gì được phép nói và không được phép nói — không chỉ phản ánh quyền lực mà chính là một hình thức quyền lực. "Sự thật" không tự nhiên tồn tại; nó được tạo ra bởi những người có quyền kiểm soát diễn ngôn. Trong <em>1984</em>, Đảng đã hiểu điều này một cách hoàn hảo và đã công nghiệp hóa nó.</p>
+      <p>Norman Fairclough, một trong những nhà ngôn ngữ học phê phán hàng đầu thế kỷ XX, trong tác phẩm <em>Language and Power</em> (1989), chỉ ra rằng ngôn ngữ trong mọi xã hội đều là địa hạt đấu tranh quyền lực — không phải chỉ trong chế độ toàn trị. Nhưng trong chế độ bình thường, cuộc đấu tranh đó là đa chiều và có thể nhìn thấy. Trong chế độ toàn trị kiểu Orwell, nó được giải quyết bằng vũ lực — và sau đó được che giấu bằng chính ngôn ngữ mới được áp đặt.</p>
+    </div>
+  </section>
+
+  <div class="bleed-quote">
+    <blockquote>"Ngôn ngữ không chỉ là công cụ mô tả thực tại — nó là công cụ tạo ra thực tại. Kẻ nào viết lại từ điển, kẻ đó viết lại lịch sử, viết lại hiện tại, và viết sẵn tương lai."</blockquote>
+    <cite>— Tổng hợp từ Foucault, Orwell, Fairclough</cite>
+  </div>
+
+  <!-- ─── SECTION III ─────────────────────────────────────── -->
+  <section class="section" style="--i:3">
+    <div class="section-header">
+      <div class="section-num">III</div>
+      <div class="section-titles">
+        <div class="section-label">Kiến Trúc Hệ Thống</div>
+        <h2 class="section-title">Ba Tầng Vũ Khí Ngôn Ngữ —<br><em>Từ Thiết Kế Đến Hủy Diệt Tư Tưởng</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Newspeak không phải là một hệ thống ngẫu nhiên. Orwell đã thiết kế nó với sự chặt chẽ của một nhà ngôn ngữ học thực thụ, và phần Phụ lục về "Những nguyên lý của Newspeak" thể hiện điều đó. Hệ thống gồm ba tầng lớp vũ khí, mỗi tầng nhắm vào một cấp độ khác nhau của tự do tư duy:</p>
+
+      <div class="schema-box">
+        <div class="schema-title">Sơ Đồ Kiến Trúc Ba Tầng Của Newspeak</div>
+        <div class="schema-flow">
+          <div class="schema-node">
+            <span class="node-icon">📚</span>
+            <div class="node-title">Tầng A — Từ Vựng</div>
+            <div class="node-desc">Từ ngữ đời thường bị thu hẹp và đơn giản hóa. Xóa bỏ sự phong phú ngữ nghĩa. Tấn công tư duy thông qua nghèo nàn từ ngữ.</div>
+          </div>
+          <div class="schema-node">
+            <span class="node-icon">⚙️</span>
+            <div class="node-title">Tầng B — Khái Niệm</div>
+            <div class="node-desc">Từ phức hợp ý thức hệ được tổng hợp. Nén nhiều ý tưởng nguy hiểm thành một từ duy nhất mang nghĩa phê phán.</div>
+          </div>
+          <div class="schema-node">
+            <span class="node-icon">🔤</span>
+            <div class="node-title">Tầng C — Khoa Học & Văn Học</div>
+            <div class="node-desc">Từ ngữ khoa học, triết học, nghệ thuật bị xóa bỏ hoàn toàn. Tiêu diệt tư duy phức tạp và khả năng lý luận trừu tượng.</div>
+          </div>
+        </div>
+      </div>
+
+      <p><strong>Tầng A</strong> là tầng đời thường nhất nhưng không kém phần nguy hiểm. Newspeak loại bỏ tất cả các từ đồng nghĩa và từ gần nghĩa — nếu "tốt" (good) tồn tại, tại sao cần "xuất sắc", "tuyệt vời", "hảo hạng", "lý tưởng"? Thay thế bằng "plusplusgood" — tốt hơn một cách cộng số học. Đây không chỉ là chuyện tiện lợi ngôn ngữ; đây là phẫu thuật cắt bỏ khả năng <em>phân biệt sắc thái</em>. Một người không thể phân biệt giữa "không bằng lòng" và "căm phẫn" và "kinh tởm" sẽ không thể hình thành phản ứng cảm xúc đủ mạnh và đủ cụ thể để dẫn đến hành động.</p>
+      <p><strong>Tầng B</strong> tinh vi hơn nhiều: đó là những từ ghép ý thức hệ như "Ingsoc" (English Socialism), "crimethink" (tư tưởng tội lỗi), "blackwhite" (khả năng tin điều ngược với bằng chứng). Những từ này không xóa bỏ khái niệm mà <em>nạp vào chúng một hàm lượng cảm xúc</em> — một phản xạ tự động. Nghe "crimethink", não bộ không phân tích; nó sợ hãi. Đây là cơ chế mà nhà tâm lý học Ivan Pavlov gọi là điều kiện hóa cổ điển, được áp dụng ở quy mô ngôn ngữ toàn xã hội.</p>
+      <p><strong>Tầng C</strong> là tầng hủy diệt triệt để nhất: toàn bộ từ vựng khoa học, triết học, văn học, nghệ thuật bị loại bỏ. Không chỉ là các khái niệm chính trị như "tự do" hay "dân chủ" — mà cả "tương đối", "trừu tượng", "biện chứng", "giả thuyết", "phân tích". Khi không còn từ để tư duy phức tạp, không còn khả năng tư duy phức tạp. Và không tư duy phức tạp được, không ai có thể nhìn thấu bộ máy cai trị đủ để phản kháng nó.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION IV ─────────────────────────────────────── -->
+  <section class="section" style="--i:4">
+    <div class="section-header">
+      <div class="section-num">IV</div>
+      <div class="section-titles">
+        <div class="section-label">Cơ Chế Thứ Nhất</div>
+        <h2 class="section-title">Thu Hẹp Từ Vựng —<br><em>Giết Chết Tư Duy Bằng Cách Nghèo Hóa Ngôn Từ</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Trong ngôn ngữ học, có một nguyên lý gọi là <em>lexical elaboration</em> — sự mở rộng từ vựng: một cộng đồng sẽ có nhiều từ hơn cho những khái niệm quan trọng nhất với họ. Người Eskimo có nhiều từ chỉ tuyết; người Somalia có hơn hai mươi từ chỉ lạc đà; người Ý có vô số từ chỉ các loại mì. Điều ngược lại cũng đúng: nếu bạn <em>loại bỏ</em> từ ngữ chỉ một khái niệm, bạn làm cho khái niệm đó trở nên khó tiếp cận hơn trong tư duy.</p>
+      <p>Đây chính là chiến lược cốt lõi của Newspeak. Phụ lục của <em>1984</em> giải thích rằng Newspeak không chỉ tạo ra từ mới — nó chủ yếu <em>loại bỏ</em> từ cũ. Mỗi phiên bản từ điển Newspeak mỏng hơn phiên bản trước. Syme hân hoan: "Mỗi khái niệm cần có thể được diễn đạt bằng đúng một từ, với nghĩa được xác định một cách cứng nhắc và với mọi ý nghĩa phụ bị xóa bỏ và quên lãng."</p>
+
+      <div class="callout callout-crimson">
+        <div class="callout-label">Ví Dụ Cụ Thể: Từ "Tự Do" Trong Newspeak</div>
+        <p>Từ "free" (tự do) không bị xóa bỏ hoàn toàn trong Newspeak — nó tồn tại, nhưng chỉ với nghĩa vật lý: "This dog is free from lice" (Con chó này tự do khỏi rận) hoặc "This field is free from weeds" (Cánh đồng này tự do khỏi cỏ dại). Nghĩa chính trị — "tự do ngôn luận", "tự do hội họp", "tự do tư tưởng" — biến mất hoàn toàn. Không phải vì bị cấm nói, mà vì <strong>không còn từ nào để nói nó</strong>. Đây là sự kiểm duyệt hoàn hảo nhất: không cần cảnh sát ngôn ngữ, không để lại dấu vết.</p>
+      </div>
+
+      <p>Cơ chế này hoạt động theo nguyên lý mà nhà tâm lý học George Lakner gọi là <em>cognitive framing</em> — đóng khung nhận thức. Những từ ngữ chúng ta có hình thành những "khung" — cấu trúc tinh thần xác định cách chúng ta diễn giải thực tại. Khi bạn nghe "chiến tranh", bạn gọi ra một khung bao gồm: xung đột, thương vong, kẻ thù, tội lỗi, lựa chọn. Nhưng nếu từ "chiến tranh" bị thay thế bằng "hành động hòa bình" — một thuật ngữ Doublespeak thực tế trong chính trị hiện đại — khung nhận thức thay đổi hoàn toàn.</p>
+      <p>Điều thực sự đáng sợ là quá trình này không đau đớn. Không ai nhận ra mình đang mất đi khả năng tư duy. Người ta không cảm thấy bị kiểm duyệt; họ chỉ đơn giản là không có từ để diễn đạt những ý tưởng nhất định, và dần dần, những ý tưởng đó không xuất hiện nữa. Đây là sự xói mòn ngầm — như nước mài đá, không ào ạt nhưng không thể cưỡng lại.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION V ──────────────────────────────────────── -->
+  <section class="section" style="--i:5">
+    <div class="section-header">
+      <div class="section-num">V</div>
+      <div class="section-titles">
+        <div class="section-label">Cơ Chế Thứ Hai</div>
+        <h2 class="section-title">Đảo Ngược Ngữ Nghĩa —<br><em>Khi Tên Gọi Là Tấm Màn Che Mắt</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Nếu thu hẹp từ vựng là vũ khí tiêu cực — hoạt động bằng cách loại bỏ — thì đảo ngược ngữ nghĩa là vũ khí tích cực: nó không xóa từ mà đổ vào chúng những nghĩa trái ngược hoàn toàn. Đây là kỹ thuật tinh vi nhất và cũng tàn bạo nhất về mặt tri thức của Newspeak, bởi vì nó không bịt miệng người ta — nó cho phép họ nói, nhưng biến ngôn ngữ của họ thành công cụ tự dối mình.</p>
+      <p>Bốn khẩu hiệu của Đảng là ví dụ hoàn hảo nhất: <strong>"Chiến tranh là Hòa bình. Tự do là Nô lệ. Ngu dốt là Sức mạnh."</strong> Và bốn Bộ của chính phủ: <em>Bộ Sự Thật</em> chuyên làm giả sự thật; <em>Bộ Hòa Bình</em> chuyên tiến hành chiến tranh; <em>Bộ Tình Yêu</em> chuyên tra tấn; <em>Bộ Sung Túc</em> quản lý cái nghèo. Mỗi cái tên là một lời phủ nhận hoàn toàn về chức năng thực tế.</p>
+
+      <div class="callout callout-accent">
+        <div class="callout-label">Bảng So Sánh: Tên Gọi Và Thực Tế</div>
+        <table class="compare-table" style="margin:0">
+          <tr>
+            <th>Tên Gọi (Newspeak)</th>
+            <th>Chức Năng Thực Tế</th>
+            <th>Hiệu Ứng Tâm Lý</th>
+          </tr>
+          <tr>
+            <td>Bộ Sự Thật</td>
+            <td>Làm giả và viết lại lịch sử, tuyên truyền</td>
+            <td>Người dân tin rằng thông tin họ nhận là "sự thật được kiểm chứng"</td>
+          </tr>
+          <tr>
+            <td>Bộ Hòa Bình</td>
+            <td>Hoạch định và tiến hành chiến tranh liên tục</td>
+            <td>Chiến tranh được cảm nhận như hành động "bảo vệ hòa bình"</td>
+          </tr>
+          <tr>
+            <td>Bộ Tình Yêu</td>
+            <td>Tra tấn, tẩy não, tiêu diệt tư tưởng đối lập</td>
+            <td>Sự đàn áp được bao bọc trong từ ngữ tình cảm, nhân văn</td>
+          </tr>
+          <tr>
+            <td>Bộ Sung Túc</td>
+            <td>Quản lý sự khan hiếm, phân phối hàng hóa tối thiểu</td>
+            <td>Nghèo đói được đóng khung như "quản lý nguồn lực hiệu quả"</td>
+          </tr>
+          <tr>
+            <td>Crimestop</td>
+            <td>Tự kiểm duyệt tư tưởng — dừng suy nghĩ trước khi chạm đến tội lỗi</td>
+            <td>Tự do tư duy tự nguyện bị từ bỏ, không cần cưỡng bức bên ngoài</td>
+          </tr>
+        </table>
+      </div>
+
+      <p>Cơ chế này có tên trong ngôn ngữ học: <em>semantic reversal through institutional authority</em> — đảo ngược ngữ nghĩa thông qua uy quyền thể chế. Khi một thể chế đủ mạnh để áp đặt ngôn ngữ, nó có thể gắn bất kỳ nghĩa gì vào bất kỳ từ nào. Quan trọng hơn, sau đủ thời gian, <em>người dân bắt đầu thực sự tin vào nghĩa đó</em> — không phải vì họ ngu ngốc, mà vì tâm lý con người có xu hướng điều chỉnh nhận thức theo ngôn ngữ họ sử dụng hàng ngày.</p>
+      <p>Thí nghiệm tâm lý xã hội của Solomon Asch (1951) và sau đó của Stanley Milgram đã chứng minh rằng con người sẵn sàng phủ nhận những gì mắt thấy tai nghe khi áp lực xã hội đủ mạnh. Newspeak tạo ra áp lực đó ở cấp độ ngôn ngữ — không phải bằng cách ép buộc bạn phủ nhận thực tại mà bằng cách cung cấp cho bạn một hệ thống ngôn từ trong đó thực tại đó không thể được diễn đạt bằng cách nào khác ngoài cái cách Đảng muốn.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION VI ─────────────────────────────────────── -->
+  <section class="section" style="--i:6">
+    <div class="section-header">
+      <div class="section-num">VI</div>
+      <div class="section-titles">
+        <div class="section-label">Cơ Chế Thứ Ba</div>
+        <h2 class="section-title">Doublespeak — <em>Nghệ Thuật Nói Mà Không Nói Gì</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Doublespeak — một thuật ngữ mà Orwell không dùng trực tiếp nhưng được suy ra từ "Doublethink" và "Newspeak" — là hình thức ngôn ngữ trong đó lời nói không nhằm mục đích thông tin mà nhằm mục đích <em>che giấu, làm mờ, hoặc đảo ngược thực tại</em>. Giáo sư William Lutz của Đại học Rutgers, người nghiên cứu Doublespeak suốt ba thập kỷ, định nghĩa nó như "ngôn ngữ được thiết kế để làm cho điều xấu có vẻ tốt, điều tiêu cực có vẻ tích cực, điều không dễ chịu có vẻ hấp dẫn, hoặc ít nhất là có thể chấp nhận được."</p>
+      <p>Điều đáng kinh ngạc là Doublespeak không phải chỉ tồn tại trong các chế độ toàn trị hư cấu. Lutz đã ghi lại hàng trăm ví dụ từ ngôn ngữ chính phủ, quân đội, và doanh nghiệp thực tế: quân đội Mỹ gọi bom rải thảm là "air support" (hỗ trợ không quân) và dân thường thiệt mạng là "collateral damage" (thiệt hại ngoài ý muốn); công ty sa thải nhân viên bằng cụm từ "right-sizing" (điều chỉnh quy mô hợp lý) hay "workforce optimization" (tối ưu hóa lực lượng lao động); nhà tù được gọi là "correctional facility" (cơ sở cải tạo); tra tấn được gọi là "enhanced interrogation techniques" (kỹ thuật thẩm vấn nâng cao).</p>
+
+      <div class="pullquote">
+        <p>Doublespeak không cần toàn trị để tồn tại — nó chỉ cần quyền lực đủ lớn và ngôn từ đủ khéo. Mỗi khi một thể chế nói "hỗ trợ" thay vì "ném bom", "cải tạo" thay vì "tra tấn", "điều chỉnh" thay vì "sa thải" — Newspeak đang xảy ra trong thế giới thực.</p>
+        <cite>— GS. William Lutz, Rutgers University</cite>
+      </div>
+
+      <p>Nhưng tại sao Doublespeak lại hiệu quả? Nhà thần kinh học Damasio và các đồng nghiệp đã chứng minh rằng não bộ con người phản ứng khác nhau với các từ mang cảm xúc khác nhau, ngay cả khi ý nghĩa khái niệm là như nhau. "Giải phóng" và "xâm lược" có thể chỉ cùng một hành động quân sự, nhưng kích hoạt những vùng não và phản ứng cảm xúc hoàn toàn khác nhau. Chế độ toàn trị hiểu điều này ở cấp độ bản năng và khai thác nó một cách có hệ thống.</p>
+      <p>Trong <em>1984</em>, Winston nhận ra điều này nhưng không thể thoát khỏi nó. Anh làm việc cả ngày với ngôn ngữ dối trá, viết lại những bài báo cũ để phù hợp với "sự thật" mới, và nhận thấy mình dần mất đi khả năng phân biệt giữa những gì mình thực sự tin và những gì Đảng muốn anh tin. Ngôn ngữ không chỉ che giấu thực tại — nó <em>thay thế</em> thực tại trong đầu người dùng nó.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION VII ─────────────────────────────────────── -->
+  <section class="section" style="--i:7">
+    <div class="section-header">
+      <div class="section-num">VII</div>
+      <div class="section-titles">
+        <div class="section-label">Thực Tiễn Lịch Sử</div>
+        <h2 class="section-title">Newspeak Trong Các Chế Độ Thực Tế —<br><em>Từ Liên Xô Đến Trung Quốc Mao</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Một trong những lý do khiến <em>1984</em> trường tồn là Orwell đã không sáng tác từ trong không khí. Ông đã quan sát những chế độ thực tế — chủ yếu là Liên Xô Stalinist mà ông từng ngưỡng mộ rồi vỡ mộng sau Chiến tranh Tây Ban Nha — và nhận ra rằng kiểm soát ngôn ngữ không phải là điều hư cấu mà là một kỹ thuật cai trị đã được thực hành.</p>
+
+      <div class="callout callout-gold">
+        <div class="callout-label">Ba Trường Hợp Nghiên Cứu Lịch Sử</div>
+        <ul>
+          <li><strong>Liên Xô — Ngôn ngữ gỗ (деревянный язык):</strong> Ngôn ngữ Xô Viết chính thức, hay "ngôn ngữ gỗ" theo cách gọi của các nhà ngôn ngữ học Nga, được đặc trưng bởi những công thức rỗng tuếch lặp lại vô tận. Cụm từ như "nhân dân lao động", "kẻ thù của nhân dân", "tất thắng của chủ nghĩa xã hội" không mang thông tin — chúng tạo ra bầu không khí tuân thủ, trong đó việc nói theo công thức quan trọng hơn nội dung.</li>
+          <li><strong>Đức Quốc Xã — Lingua Tertii Imperii:</strong> Nhà ngữ văn học Victor Klemperer, trong tác phẩm kinh điển <em>LTI</em> (1947), ghi lại chi tiết cách Ngôn ngữ Đệ Tam Quốc xã thay đổi nghĩa của những từ thông thường. "Fanatic" (cuồng tín) trở thành từ tích cực; "sacrifice" (hy sinh) được tái lập là đức hạnh cao nhất; người Do Thái bị tước đoạt ngôn ngữ mô tả nhân tính và bị đổ đầy ngôn ngữ của bệnh dịch, ký sinh trùng. Klemperer viết: "Ngôn ngữ không chỉ nói cho tôi nghe — nó suy nghĩ cho tôi."</li>
+          <li><strong>Trung Quốc Mao Trạch Đông — Đại Cách Mạng Văn Hóa:</strong> Phong trào 1966-1976 không chỉ đốt sách — nó áp đặt ngôn ngữ cách mạng mới, trong đó những từ như "tri thức phần tử" trở thành lời kết án, và mọi người phải lên tiếng bằng ngôn ngữ Mao, không chỉ trong công khai mà trong cả nhật ký riêng tư. Nhà ngôn ngữ học Geremie Barmé gọi đây là "colonization of the interior" — thuộc địa hóa bên trong tâm trí.</li>
+        </ul>
+      </div>
+
+      <p>Điểm chung của tất cả ba trường hợp là: kiểm soát ngôn ngữ không xảy ra bằng một sắc lệnh đơn lẻ mà là một quá trình <em>dài hơi, có hệ thống, và thẩm thấu qua mọi cấu trúc xã hội</em> — từ trường học, báo chí, đến gia đình. Trẻ em học ngôn ngữ mới trước khi chúng có thể hiểu tại sao. Và khi ngôn ngữ đó trở thành ngôn ngữ duy nhất chúng biết, thì thế giới quan Đảng trở thành thế giới quan duy nhất có thể.</p>
+      <p>Victor Klemperer — người Do Thái sống sót qua Đức Quốc xã một phần nhờ vợ người Đức của ông — viết những quan sát ngôn ngữ trong bí mật, biết rằng chúng là bằng chứng nguy hiểm. Ông nhận thấy rằng những người xung quanh không ý thức được ngôn ngữ đang thay đổi họ — họ bắt đầu tự nhiên sử dụng "Untermenschen" (người hạ đẳng) mà không thấy mâu thuẫn, giống như Syme trong <em>1984</em> tự hào về việc thu hẹp từ điển mà không nhận ra anh ta đang tham gia vào việc tiêu diệt bản thân mình.</p>
+    </div>
+  </section>
+
+  <div class="bleed-quote">
+    <blockquote>"Ngôn ngữ không chỉ nói cho tôi nghe — nó suy nghĩ cho tôi và sử dụng tôi. Tôi càng ít ý thức về điều đó, nó càng nắm chắc quyền kiểm soát tôi."</blockquote>
+    <cite>— Victor Klemperer, LTI: Lingua Tertii Imperii, 1947</cite>
+  </div>
+
+  <!-- ─── SECTION VIII ────────────────────────────────────── -->
+  <section class="section" style="--i:8">
+    <div class="section-header">
+      <div class="section-num">VIII</div>
+      <div class="section-titles">
+        <div class="section-label">Phân Tích Kỹ Thuật</div>
+        <h2 class="section-title">Sáu Cơ Chế Kiểm Soát Ngôn Ngữ —<br><em>Mô Hình Phân Tích Hoàn Chỉnh</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Tổng hợp từ nghiên cứu về Newspeak và các trường hợp thực tiễn lịch sử, tôi đề xuất một mô hình phân tích gồm sáu cơ chế kiểm soát ngôn ngữ có thể quan sát được trong mọi chế độ toàn trị:</p>
+
+      <div class="callout callout-teal">
+        <div class="callout-label">Cơ Chế 1 — Từ Vựng Đóng (Closed Lexicon)</div>
+        <p>Hệ thống xác định một danh sách từ "được phép" và loại bỏ mọi từ ngoài danh sách đó. Khác với kiểm duyệt thông thường (cấm nội dung), Từ Vựng Đóng cấm <em>phương tiện diễn đạt</em>. Kết quả là người dân không thể diễn đạt ý tưởng nguy hiểm, không phải vì bị cấm nghĩ, mà vì không có từ để nghĩ. Dấu hiệu nhận biết: từ điển chính thức ngày càng mỏng hơn; sách giáo khoa loại bỏ từ ngữ mang nghĩa tự do, quyền lợi, phản kháng.</p>
+      </div>
+
+      <div class="callout callout-gold">
+        <div class="callout-label">Cơ Chế 2 — Euphemistic Drift (Trôi Dạt Uyển Ngữ)</div>
+        <p>Thay thế từ ngữ trực tiếp bằng uyển ngữ (euphemisms) cho đến khi ngôn ngữ mất đi khả năng mô tả thực tại khắc nghiệt. Không ai "chết" trong chiến tranh nữa — họ "hy sinh" hoặc "ngã xuống"; không ai bị "tra tấn" — họ trải qua "quy trình thẩm vấn đặc biệt"; không có "người bị giam giữ không qua xét xử" mà chỉ có "người đang được điều tra tạm thời". Mỗi uyển ngữ là một bước xói mòn khả năng nhìn thấy thực tại.</p>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-label">Cơ Chế 3 — Semantic Satiation (Bão Hòa Ngữ Nghĩa)</div>
+        <p>Lặp đi lặp lại một từ đến mức nó mất hết nghĩa — hoặc nghĩa của nó bị "xói mòn" hoàn toàn. Khi mọi thứ đều là "anh hùng", "vĩ đại", "thắng lợi", những từ này không còn mang nội dung thực tế nào. Ngôn ngữ Xô Viết là ví dụ kinh điển: khi "nhân dân" xuất hiện trong mọi câu, "nhân dân" không còn chỉ con người thực nữa mà trở thành một thực thể trừu tượng phục vụ ý thức hệ, trong khi con người thực — với nỗi đau và khát vọng cụ thể — biến mất khỏi ngôn ngữ.</p>
+      </div>
+
+      <div class="callout callout-accent">
+        <div class="callout-label">Cơ Chế 4 — Emotional Loading (Nạp Tải Cảm Xúc)</div>
+        <p>Gắn vào các từ ngữ nhất định những phản ứng cảm xúc được chuẩn hóa — thông qua lặp đi lặp lại trong ngữ cảnh cụ thể. "Kẻ thù của nhân dân" không cần định nghĩa; nó kích hoạt phản xạ sợ hãi và căm ghét. "Phần tử phản động" không cần bằng chứng; nghe xong là tội. Cơ chế này khai thác bộ nhớ liên kết (associative memory) của não bộ: ta học phản ứng cảm xúc với từ ngữ theo cách tương tự học phản ứng với kích thích Pavlov.</p>
+      </div>
+
+      <div class="callout callout-teal">
+        <div class="callout-label">Cơ Chế 5 — Mandatory Formulae (Công Thức Bắt Buộc)</div>
+        <p>Yêu cầu người dân sử dụng những công thức ngôn ngữ cứng nhắc — không phải để thông tin mà để <em>biểu thị sự tuân thủ</em>. Khi ai đó phải mở đầu mọi phát biểu bằng "theo tinh thần chỉ thị của Đảng" hay kết thúc bằng "dưới sự lãnh đạo sáng suốt của...", họ không chỉ nói những từ đó — họ đang tập dượt sự phục tùng. Mỗi lần lặp lại công thức là một lần não bộ tái lập thói quen phục tùng. Ngôn ngữ trở thành nghi lễ vâng phục.</p>
+      </div>
+
+      <div class="callout callout-crimson">
+        <div class="callout-label">Cơ Chế 6 — Historical Erasure (Xóa Bỏ Ký Ức Ngôn Ngữ)</div>
+        <p>Thay đổi từ ngữ chỉ các sự kiện lịch sử, hoặc đổi tên địa danh, nhân vật — không chỉ để viết lại lịch sử mà để làm cho quá khứ thực sự trở nên không thể tiếp cận. Khi Leningrad trở thành St. Petersburg, Stalingrad trở thành Volgograd, đó là khôi phục; nhưng khi một chế độ toàn trị xóa tên những anh hùng dân tộc và thay bằng tên những công cụ của nó, nó đang cắt đứt mạch liên kết ký ức. Không có từ để chỉ quá khứ = không có quá khứ = không có tiêu chuẩn để so sánh với hiện tại.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION IX ─────────────────────────────────────── -->
+  <section class="section" style="--i:9">
+    <div class="section-header">
+      <div class="section-num">IX</div>
+      <div class="section-titles">
+        <div class="section-label">Kháng Cự Và Di Sản</div>
+        <h2 class="section-title">Liệu Pháp Ngôn Ngữ Và Bài Học —<br><em>Tự Do Bắt Đầu Bằng Việc Đặt Tên Đúng</em></h2>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>Nếu ngôn ngữ là vũ khí của chế độ, thì ngôn ngữ cũng là vũ khí của kháng cự. Winston Smith nhận ra điều này khi anh bắt đầu viết nhật ký — một hành động không chỉ có nghĩa là ghi chép mà là <em>đặt tên đúng cho thực tại</em>. "Tôi hiểu <em>thế nào</em>, nhưng tôi không hiểu <em>tại sao</em>" — câu đó, được viết ra, là một hành động tư duy tự do. Nó xác nhận sự tồn tại của một thực tại ngoài những gì Đảng áp đặt.</p>
+      <p>George Orwell bản thân ông đã để lại một di sản ngôn ngữ phòng thủ trong tiểu luận lừng danh <em>Politics and the English Language</em> (1946), viết ba năm trước <em>1984</em>. Ông liệt kê những quy tắc viết rõ ràng không chỉ là lời khuyên văn học mà là nguyên tắc tư duy tự do: <em>đừng dùng uyển ngữ khi có từ trực tiếp; đừng dùng từ dài khi có từ ngắn; đừng dùng từ nước ngoài khi có từ bản địa; nếu bạn không thể giải thích bằng ngôn ngữ đơn giản, bạn chưa hiểu nó</em>. Đây là nguyên tắc chống Newspeak — luôn ưu tiên rõ ràng hơn mờ ám, cụ thể hơn trừu tượng, thực chất hơn hình thức.</p>
+
+      <div class="callout callout-gold">
+        <div class="callout-label">Bộ Công Cụ Kháng Cự Ngôn Ngữ — Tổng Hợp Từ Orwell & Klemperer</div>
+        <ul>
+          <li><strong>Đặt tên chính xác:</strong> Gọi sự vật bằng tên đúng của nó. "Sa thải" không phải "tối ưu hóa nhân sự". "Tra tấn" không phải "thẩm vấn nâng cao". "Xâm lược" không phải "giải phóng". Sự rõ ràng không phải sự thiếu tế nhị — đó là sự trung thực.</li>
+          <li><strong>Chú ý thay đổi ngôn ngữ:</strong> Klemperer ghi nhật ký mỗi ngày những thay đổi nhỏ trong ngôn ngữ xung quanh ông. Đây không phải sự ám ảnh — đây là sự cảnh giác. Ngôn ngữ thay đổi chậm và ai cũng bị cuốn đi nếu không ý thức.</li>
+          <li><strong>Duy trì từ vựng phong phú:</strong> Đọc văn học, triết học, lịch sử — không phải chỉ để có kiến thức mà để duy trì vốn từ đủ phong phú cho phép tư duy đủ phức tạp. Một người biết hai mươi từ để diễn đạt "bất công" khó bị lừa bịp hơn người chỉ biết một từ.</li>
+          <li><strong>Đặt câu hỏi về ngôn ngữ:</strong> Khi nghe một cụm từ chính thức, hãy tự hỏi: <em>Từ này đang che giấu điều gì? Ai được lợi khi từ này được dùng thay vì một từ khác?</em> Phân tích ngôn ngữ là phân tích quyền lực.</li>
+          <li><strong>Bảo vệ không gian ngôn ngữ riêng tư:</strong> Winston viết nhật ký vì đó là không gian duy nhất anh có thể dùng ngôn ngữ của mình. Trong thế giới thực, không gian đó là tư duy nội tâm, văn chương, nghệ thuật, và các cuộc trò chuyện tin cậy — tất cả đều là những hình thức kháng cự im lặng nhưng có sức mạnh.</li>
+        </ul>
+      </div>
+
+      <p>Di sản của <em>1984</em> và lý thuyết Newspeak là điều mà tôi, sau ba mươi năm nghiên cứu ngôn ngữ, coi là đóng góp quan trọng nhất của Orwell cho tư tưởng chính trị thế kỷ XX: ông đã chứng minh rằng <strong>kiểm soát ngôn ngữ là hình thức kiểm soát toàn diện nhất</strong>, bởi vì nó không kiểm soát những gì bạn làm hay những gì bạn nói — nó kiểm soát những gì bạn <em>có thể</em> nghĩ. Một chế độ kiểm soát hành vi cần cảnh sát. Một chế độ kiểm soát tư tưởng không cần gì cả.</p>
+      <p>Nhưng Orwell cũng để lại một hy vọng tinh tế: <em>1984</em> tồn tại. Cuốn sách đó, được viết bằng ngôn ngữ rõ ràng và trực tiếp theo đúng nguyên tắc Orwell đặt ra, đã làm đúng điều mà Newspeak sợ nhất: đặt tên cho cơ chế, mô tả nó với sự chính xác khoa học, và do đó giúp hàng triệu người nhận ra nó khi nó xuất hiện trong thực tế của họ. Đó là lý do cuốn sách bị cấm ở nhiều chế độ. Và đó là lý do nó cần được đọc ở mọi nơi còn lại.</p>
+      <p>Tự do tư tưởng không bắt đầu từ súng hay đường phố. Nó bắt đầu từ khả năng gọi đúng tên một sự vật — dù điều đó có vẻ nhỏ nhặt đến mức nào. Winston Smith biết điều này khi anh viết, run rẩy, trong nhật ký của mình: <em>"Tự do là quyền được nói rằng hai cộng hai bằng bốn. Từ đó, mọi thứ khác sẽ theo sau."</em></p>
+    </div>
+
+    <div class="pullquote">
+      <p>Tự do là quyền được nói rằng hai cộng hai bằng bốn. Từ đó, mọi thứ khác sẽ theo sau.</p>
+      <cite>— Winston Smith, 1984 · George Orwell</cite>
+    </div>
+  </section>
+
+  <!-- ─── ENDNOTES ────────────────────────────────────────── -->
+  <div class="endnotes">
+    <div class="endnotes-title">Tài Liệu Tham Khảo &amp; Nguồn Dẫn</div>
+    <ol class="ref-list">
+      <li>Orwell, G. (1949). <em>Nineteen Eighty-Four</em>. Secker &amp; Warburg. [Phụ lục: The Principles of Newspeak]</li>
+      <li>Orwell, G. (1946). "Politics and the English Language." <em>Horizon</em>, Vol. 13, No. 76.</li>
+      <li>Klemperer, V. (1947). <em>LTI: Lingua Tertii Imperii — Notizbuch eines Philologen</em>. Aufbau-Verlag.</li>
+      <li>Sapir, E. (1929). "The Status of Linguistics as a Science." <em>Language</em>, 5(4), 207–214.</li>
+      <li>Whorf, B. L. (1956). <em>Language, Thought, and Reality</em>. MIT Press.</li>
+      <li>Foucault, M. (1969). <em>L'Archéologie du Savoir</em>. Gallimard. [The Archaeology of Knowledge]</li>
+      <li>Foucault, M. (1975). <em>Surveiller et Punir</em>. Gallimard. [Discipline and Punish]</li>
+      <li>Fairclough, N. (1989). <em>Language and Power</em>. Longman.</li>
+      <li>Lutz, W. (1989). <em>Doublespeak: From 'Revenue Enhancement' to 'Terminal Living'</em>. Harper &amp; Row.</li>
+      <li>Wittgenstein, L. (1921). <em>Tractatus Logico-Philosophicus</em>. Wilhelm Braumüller. [Proposition 5.6]</li>
+      <li>Asch, S. E. (1951). "Effects of Group Pressure upon the Modification and Distortion of Judgments." <em>Groups, Leadership and Men</em>. Carnegie Press.</li>
+      <li>Lakoff, G. (2004). <em>Don't Think of an Elephant: Know Your Values and Frame the Debate</em>. Chelsea Green.</li>
+      <li>Damasio, A. (1994). <em>Descartes' Error: Emotion, Reason and the Human Brain</em>. Putnam.</li>
+      <li>Barmé, G. (1999). <em>In the Red: On Contemporary Chinese Culture</em>. Columbia University Press.</li>
+      <li>Chomsky, N., &amp; Herman, E. (1988). <em>Manufacturing Consent: The Political Economy of the Mass Media</em>. Pantheon Books.</li>
+    </ol>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer class="journal-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Tạp Chí Ngôn Ngữ &amp; Chính Trị Học · Vol. XIV · 2026</div>
+    <div class="footer-copy">Bài viết này được bảo hộ bản quyền học thuật. Trích dẫn ghi rõ nguồn.</div>
+  </div>
+</footer>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const scrollTop = el.scrollTop || document.body.scrollTop;
+    const scrollHeight = el.scrollHeight - el.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('readingBar').style.width = progress + '%';
+  });
+</script>
+</body>
+</html>
